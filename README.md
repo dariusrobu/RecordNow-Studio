@@ -7,8 +7,24 @@
 
 <p align="center">
   <img alt="macOS Apple silicon" src="https://img.shields.io/badge/macOS-Apple%20silicon-black">
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-black">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-black">
 </p>
+
+## Download — public beta
+
+<p align="center">
+  <a href="https://github.com/dariusrobu/RecordNow-Studio/releases/download/v2.5.0-beta.1/RecordNow-Studio-arm64.dmg"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS%20Apple%20Silicon-black?style=for-the-badge"></a>
+  <a href="https://github.com/dariusrobu/RecordNow-Studio/releases/download/v2.5.0-beta.1/RecordNow-Studio-Setup-x64.exe"><img alt="Download for Windows" src="https://img.shields.io/badge/Download-Windows%20x64-black?style=for-the-badge"></a>
+</p>
+
+- **macOS 13 or later (Apple silicon):** open the DMG and drag RecordNow Studio to Applications.
+- **Windows x64 (Intel/AMD):** open the EXE and follow the installer. Windows ARM64 and Intel Macs are not included in this beta.
+- **Important:** these are test builds, not a production release. The macOS app is ad-hoc signed but not notarized; the Windows installer is unsigned. Your OS may warn or block installation. Verify the SHA-256 checksum and the official repository before proceeding; do not disable system security. [macOS guidance](https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unidentified-developer-mh40616/mac) · [Windows SmartScreen guidance](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation).
+
+[Release notes, checksums and dependency source bundle](https://github.com/dariusrobu/RecordNow-Studio/releases/tag/v2.5.0-beta.1) · [Report a bug](https://github.com/dariusrobu/RecordNow-Studio/issues/new)
+
+The installers use [FFmpeg](https://ffmpeg.org/) under the LGPL (macOS: 2.1 or later; Windows: 3 or later). Corresponding FFmpeg source archives, build configuration, and WebAssembly demuxer source are available in the release's `RecordNow-Studio-third-party-sources.tar.gz` asset.
 
 ## Features
 
@@ -21,7 +37,7 @@
 
 ## Project status
 
-RecordNow Studio is an independent open-source development preview. The current development target is macOS on Apple silicon. The public preview uses built-in macOS narration voices; custom reference-voice assets are not included. Some capabilities are still being verified; other platforms are not claimed as supported by this fork. A redistributable installer will be provided only after packaging and dependency-license checks are complete.
+RecordNow Studio is an independent open-source development preview. The Apple silicon and Windows x64 beta packages were built and checked on GitHub Actions. The macOS disk image mounted and its packaged command-line entry point launched; the Windows installer installed and its packaged command-line entry point launched on a Windows runner. Full screen recording, editing, export, and permissions workflows still need manual testing on both systems. The public preview uses built-in macOS narration voices; custom reference-voice assets are not included. See [the beta test checklist](BETA-TESTING.md).
 
 ## Build from source (macOS)
 
@@ -36,7 +52,7 @@ npm run fetch:onnxruntime
 npm run dev
 ```
 
-Local transcription additionally needs the Whisper native helper; see the native-build scripts and [engineering notes](technical-documentation/engineering/build-and-packaging.md). Native dependencies are acquired or built locally; they are not included as cached binaries. A clean-machine build and distributable package have not yet been verified for this fork.
+Local transcription additionally needs the Whisper native helper; see the native-build scripts and [engineering notes](technical-documentation/engineering/build-and-packaging.md). Native dependencies are acquired or built locally; they are not included as cached binaries. The manual beta workflow builds the macOS and Windows packages on GitHub runners; see [GitHub Actions](https://github.com/dariusrobu/RecordNow-Studio/actions).
 
 ## Compatibility
 

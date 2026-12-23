@@ -18,8 +18,8 @@ generated at build time and shipped beside this file.
   `resources/electron/native/bin/win32-*/`.
 - **Used by**: the native D3D11 compositor addon, which links against them at
   load time.
-- **License**: **GNU Lesser General Public License v2.1 or later**
-  (<https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html>). FFmpeg's own
+- **License**: **GNU Lesser General Public License v3 or later** for this Windows build (`--enable-version3`, confirmed by `ffmpeg -L`).
+  (<https://www.gnu.org/licenses/lgpl-3.0.html>). FFmpeg's own
   licensing page: <https://ffmpeg.org/legal.html>.
 - **This is an LGPL build, not a GPL one.** It is configured without
   `--enable-gpl` and without `--enable-nonfree`, and links no GPL-only library
@@ -276,7 +276,7 @@ and are covered by [LICENSE](LICENSE).
 ---
 
 To report an omission or request source for anything bundled here, open an issue
-at <https://github.com/getopenscreen/openscreen/issues>.
+at <https://github.com/dariusrobu/RecordNow-Studio/issues>.
 
 ## FFmpeg — macOS beta installer
 
