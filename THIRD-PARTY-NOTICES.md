@@ -277,3 +277,7 @@ and are covered by [LICENSE](LICENSE).
 
 To report an omission or request source for anything bundled here, open an issue
 at <https://github.com/getopenscreen/openscreen/issues>.
+
+## FFmpeg — macOS beta installer
+
+The macOS build script `scripts/fetch-ffmpeg-macos.mjs` compiles the pinned FFmpeg 8.1.2 source tarball as shared LGPL libraries, disabling optional GPL and nonfree components. The beta build collects the exact upstream source tarball, build script, licence output, and configure flags with the installer. Preserve these files alongside downloadable binaries and verify LGPL redistribution obligations before a production release. The app uses shared FFmpeg libraries; compatible modified libraries may be substituted subject to normal platform signing and compatibility requirements.
