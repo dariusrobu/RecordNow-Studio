@@ -1,0 +1,18 @@
+.projectMenu.projectMenu {
+	padding: 7px;
+	min-width: 260px;
+	max-height: min(74vh, 550px);
+	overflow-y: auto;
+	border-radius: 14px;
+}
+.menuIdentity { display: flex; align-items: center; gap: 10px; padding: 8px 9px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--border-soft); }
+.menuIdentity strong { display: block; color: var(--fg); font: 650 12px var(--font-body); }
+.menuIdentity small { display: block; color: var(--muted); font: 500 11px var(--font-body); margin-top: 2px; }
+.shortcut { margin-left: auto; padding: 2px 5px; border-radius: 5px; background: var(--surface-2); color: var(--muted); font: 500 10px var(--font-body); }
+.exportCard.exportCard { width: min(540px, 92vw); max-height: 90vh; margin-top: 5vh; }
+.exportCard > header { border-bottom: 1px solid var(--border-soft); padding-bottom: 16px; }
+.exportCard > header + div { padding-top: 14px; padding-bottom: 14px; }
+.exportForm { display: flex; flex-direction: column; gap: 12px; }
+.exportSection { border-radius: 11px; border: 1px solid var(--border-soft); padding: 12px; }
+.exportCard > footer { border-top: 1px solid var(--border-soft); padding: 12px 24px; }
+.exportActions { display: flex; justify-content: flex-end; gap: 8px; }

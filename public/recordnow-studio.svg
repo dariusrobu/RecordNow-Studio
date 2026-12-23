@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="tile" x2="0" y2="1"><stop stop-color="#fefefe"/><stop offset="1" stop-color="#d8dde3"/></linearGradient><linearGradient id="screen" x2="1" y2="1"><stop stop-color="#373c47"/><stop offset=".48" stop-color="#171a21"/><stop offset="1" stop-color="#111319"/></linearGradient></defs>
+<rect x="76" y="88" width="872" height="872" rx="211" fill="#141820" opacity=".14"/>
+<rect x="76" y="76" width="872" height="872" rx="211" fill="url(#tile)" stroke="#b8bec7" stroke-width="2"/>
+<rect x="104" y="104" width="816" height="816" rx="188" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+<rect x="231" y="270" width="562" height="397" rx="84" fill="url(#screen)" stroke="#14161d" stroke-width="5"/>
+<path d="M288 585v27a3 3 0 0 0 3 3h54m332 0h54a3 3 0 0 0 3-3v-27M288 350v-27a3 3 0 0 1 3-3h54m332 0h54a3 3 0 0 1 3 3v27" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="13" stroke-linecap="round"/>
+<path d="M451 395q0-18 17-11l131 73q18 11 0 22l-131 73q-17 8-17-11z" fill="#fff"/>
+<path d="M278 742h468" fill="none" stroke="#8c96a3" stroke-width="12" stroke-linecap="round"/>
+<path d="M278 742h155m157 0h156" fill="none" stroke="#22262d" stroke-width="22" stroke-linecap="round"/>
+<path d="M510 704v74" fill="none" stroke="#24282f" stroke-width="9" stroke-linecap="round"/>
+<circle cx="510" cy="742" r="31" fill="#e34d56" stroke="#fff" stroke-width="7"/>
+</svg>

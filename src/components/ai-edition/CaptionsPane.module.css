@@ -1,0 +1,112 @@
+.workspace {
+	margin: 0 var(--sp-4) 16px;
+	display: grid;
+	gap: 10px;
+}
+.source {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	font-size: 12px;
+}
+.workspace select,
+.form input,
+.form textarea {
+	min-width: 0;
+	border-radius: 6px;
+	border: 1px solid var(--border);
+	background: var(--surface-2);
+	color: var(--fg);
+	padding: 6px 8px;
+	font: inherit;
+}
+.cueEditor {
+	display: grid;
+	gap: 6px;
+}
+.cueEditor h3 {
+	margin: 3px 0 0;
+	font-size: 13px;
+	font-weight: 650;
+}
+.cueEditor h3 span,
+.hint {
+	color: var(--muted);
+	font-size: 11px;
+}
+.cueEditor h3 span {
+	margin-left: 4px;
+	font-variant-numeric: tabular-nums;
+}
+.hint,
+.error {
+	margin: 0;
+}
+.error {
+	font-size: 11px;
+	color: var(--danger);
+}
+.cueList {
+	margin: 0;
+	padding: 0;
+	max-height: 34vh;
+	overflow-y: auto;
+	list-style: none;
+	border-radius: 10px;
+	border: 1px solid var(--border);
+	scrollbar-width: thin;
+}
+.cue {
+	display: grid;
+	gap: 5px;
+	padding: 8px 10px;
+	font-size: 12px;
+}
+.cue + .cue {
+	border-top: 1px solid var(--border);
+}
+.cue p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+.cueLine,
+.formActions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 6px;
+}
+.timeButton,
+.editButton {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	color: var(--muted);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	border-radius: 5px;
+	padding: 3px 4px;
+}
+.timeButton:hover,
+.editButton:hover {
+	color: var(--fg);
+	background: var(--surface-2);
+}
+.form,
+.form label {
+	display: grid;
+	gap: 5px;
+}
+.form textarea {
+	width: 100%;
+	resize: vertical;
+}
+.range {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+}
+.formActions {
+	justify-content: flex-end;
+}

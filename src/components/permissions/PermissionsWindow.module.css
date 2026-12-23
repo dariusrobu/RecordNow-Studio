@@ -1,0 +1,44 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	overflow-y: auto;
+	background: #f6f7fa;
+	color: #15161a;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	color-scheme: light;
+}
+.hero {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 25px 24px 23px;
+	border-bottom: 1px solid #dfe1e8;
+}
+.hero img { flex: 0 0 54px; width: 54px; height: 54px; }
+.eyebrow { margin: 0; color: #565b66; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.hero h1 { margin: 2px 0 5px; font-size: 28px; line-height: 1.07; letter-spacing: -.05em; font-weight: 730; }
+.intro, .description { margin: 0; color: #565b66; font-size: 12px; line-height: 1.45; }
+.rows { flex: 1; background: #fff; list-style: none; margin: 0; padding: 0 24px; }
+.row { padding: 13px 0; border-top: 1px solid #e8e9ed; }
+.row:first-child { border-top: 0; }
+.line { display: flex; align-items: center; gap: 12px; }
+.icon { width: 19px; height: 19px; flex: 0 0 19px; color: #424a5d; }
+.detail { min-width: 0; flex: 1; }
+.labels { display: flex; flex-wrap: wrap; align-items: center; column-gap: 7px; }
+.name { font-size: 13px; font-weight: 650; line-height: 1.4; }
+.level { font-size: 10px; white-space: nowrap; color: #596173; }
+.level[data-level="required"] { color: #854404; font-weight: 650; }
+.footer { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; background: #f6f7fa; border-top: 1px solid #dfe1e8; padding: 15px 24px; }
+.primary, .secondary { cursor: pointer; flex-shrink: 0; border-radius: 7px; padding: 7px 12px; font-size: 12px; font-weight: 650; }
+.primary { color: #fff; border: 1px solid #181a20; background: #181a20; }
+.primary:hover { background: #353a45; }
+.secondary { color: #20232a; border: 1px solid #d6dae2; background: #f3f4f7; }
+.secondary:hover { background: #e8ebf1; }
+.primary:disabled, .secondary:disabled { opacity: .48; cursor: not-allowed; }
+.page button:focus-visible { outline: 2px solid #2862bb; outline-offset: 3px; }
+.granted { display: inline-flex; gap: 4px; align-items: center; flex-shrink: 0; color: #1c518f; font-size: 12px; font-weight: 650; }
+.restricted { max-width: 115px; color: #555b65; text-align: right; font-size: 11px; }
+.help { margin: 8px 0 0 31px; border-left: 2px solid #c5cbda; padding-left: 8px; color: #515867; font-size: 11px; line-height: 1.45; }
+.help p { margin: 0; }
+.help p + p { margin-top: 4px; }
