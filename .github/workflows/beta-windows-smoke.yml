@@ -1,0 +1,43 @@
+name: Beta Windows installation smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: Workflow run containing the Windows beta artifact
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Download the exact beta package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN_ID: ${{ inputs.build_run_id }}
+        shell: pwsh
+        run: |
+          if ($env:BUILD_RUN_ID -notmatch '^\d+$') { throw 'Invalid build run ID' }
+          gh run download $env:BUILD_RUN_ID --repo $env:GITHUB_REPOSITORY --name RecordNow-Studio-Windows-x64-beta --dir "$env:RUNNER_TEMP\recordnow-beta"
+          if ($LASTEXITCODE -ne 0) { throw 'Artifact download failed' }
+      - name: Verify installer, install and launch
+        shell: pwsh
+        run: |
+          $beta = Join-Path $env:RUNNER_TEMP 'recordnow-beta'
+          $exe = Join-Path $beta 'RecordNow-Studio-Setup-x64.exe'
+          $expected = ((Get-Content (Join-Path $beta 'SHA256SUMS.txt') -Raw).Trim() -split '\s+')[0]
+          if ((Get-FileHash $exe -Algorithm SHA256).Hash -ne $expected) { throw 'Checksum mismatch' }
+          $dest = Join-Path $env:RUNNER_TEMP 'RecordNowStudioInstalled'
+          $install = Start-Process -FilePath $exe -ArgumentList @('/S', "/D=$dest") -PassThru -Wait
+          if ($install.ExitCode -ne 0) { throw "Installer exit $($install.ExitCode)" }
+          $app = Join-Path $dest 'RecordNow Studio.exe'
+          if (!(Test-Path $app)) { throw 'Installed executable missing' }
+          $profile = Join-Path $env:RUNNER_TEMP 'recordnow-smoke-profile'
+          $proc = Start-Process -FilePath $app -ArgumentList @("--user-data-dir=$profile", 'help') -PassThru -RedirectStandardOutput "$beta\launch.stdout" -RedirectStandardError "$beta\launch.stderr"
+          if (!$proc.WaitForExit(60000)) { Stop-Process -Id $proc.Id -Force; throw 'App startup timed out' }
+          Get-Content "$beta\launch.stdout", "$beta\launch.stderr" -ErrorAction SilentlyContinue
+          if ($proc.ExitCode -ne 0) { throw "App startup exit $($proc.ExitCode)" }
+          Write-Host 'NSIS installation and packaged CLI launch passed. GUI recording and export need manual testing.'
