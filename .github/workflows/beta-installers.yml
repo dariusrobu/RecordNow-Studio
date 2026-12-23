@@ -1,6 +1,12 @@
 name: Beta installer validation
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Installer platform
+        type: choice
+        options: [both, macos, windows]
+        default: both
 permissions:
   contents: read
 concurrency:
@@ -10,6 +16,7 @@ concurrency:
 jobs:
   macos-arm64:
     name: macOS Apple Silicon
+    if: ${{ inputs.platform != 'windows' }}
     runs-on: macos-15
     timeout-minutes: 90
     env:
@@ -31,6 +38,10 @@ jobs:
           test "$(node -p process.arch)" = arm64
           command -v ninja || brew install ninja
           rustup default stable
+          cargo_path="$(command -v cargo)"
+          test -x "$cargo_path"
+          "$cargo_path" --version
+          echo "CARGO=$cargo_path" >> "$GITHUB_ENV"
           npm ci
           npm rebuild sharp
       - name: Build native transcription helper
@@ -70,6 +81,7 @@ jobs:
 
   windows-x64:
     name: Windows x64
+    if: ${{ inputs.platform != 'macos' }}
     runs-on: windows-latest
     timeout-minutes: 90
     env:
